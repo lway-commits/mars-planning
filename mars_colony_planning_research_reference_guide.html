@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mars Colony Planning: Research &amp; Reference Guide</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            mars: {
+              rust: '#C84B24',
+              rustDark: '#9F3717',
+              stone: '#F8F6F2',
+              slateDark: '#0F172A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Clean warm stone reading canvas */
+    body {
+      background-color: #F6F4F0;
+      color: #1E293B;
+    }
+
+    /* Hide scrollbar on horizontal category filter pills while allowing touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle, crisp card hover lift */
+    .reference-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .reference-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08);
+      border-color: #CBD5E1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-orange-600 selection:text-white">
+
+  <!-- TOP MISSION HEADER (Deep Space Dark Navy) -->
+  <header class="bg-slate-950 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Mars Mission Emblem -->
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-red-700 flex items-center justify-center shadow-lg shadow-orange-950/50 border border-orange-400/30 shrink-0 mt-0.5 sm:mt-0">
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M5.5 15.5c3.5-1.5 9.5-1.5 13 0" stroke-linecap="round" />
+              <path d="M7.5 8.5c2.5 1 6.5 1 9 0" stroke-linecap="round" />
+              <circle cx="15" cy="11" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                Research &amp; Reference Guide
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                12-Colonist Mission
+              </span>
+            </div>
+            <h1 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+              Mars Colony Planning: Research &amp; Reference Guide
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">
+              Use this reference catalog to research and compare landing sites, engineering systems, and crew living &amp; mental health options before recording your team's choices on your colony planning sheet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Stat Legend Card -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-xs space-y-1.5 shrink-0 lg:w-72">
+          <div class="font-bold uppercase tracking-wider text-[10px] text-slate-400 mb-1">How to Read Card Stats</div>
+          <div class="flex items-center gap-2 text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span><strong>Cost:</strong> Mission budget points required</span>
+          </div>
+          <div class="flex items-center gap-2 text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span><strong>+Power:</strong> Electricity generated</span>
+          </div>
+          <div class="flex items-center gap-2 text-rose-300">
+            <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+            <span><strong>-Power:</strong> Electricity consumed</span>
+          </div>
+          <div class="flex items-center gap-2 text-sky-300">
+            <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span><strong>+Happiness:</strong> Crew morale boost</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION & FILTER BAR -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
+
+      <!-- Row 1: Primary Section Tabs + Search & Sort Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Primary Tabs -->
+        <nav aria-label="Mission Sections" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button
+            onclick="setActiveTab('all')"
+            data-tab="all"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border"
+          >
+            <span>🔭</span>
+            <span>All Categories</span>
+            <span class="text-xs opacity-75">(60)</span>
+          </button>
+
+          <button
+            onclick="setActiveTab('locations')"
+            data-tab="locations"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border"
+          >
+            <span>🪐</span>
+            <span>1. Landing Locations</span>
+            <span class="text-xs opacity-75">(5)</span>
+          </button>
+
+          <button
+            onclick="setActiveTab('engineering')"
+            data-tab="engineering"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border"
+          >
+            <span>⚙️</span>
+            <span>2. Engineering &amp; Systems</span>
+            <span class="text-xs opacity-75">(23)</span>
+          </button>
+
+          <button
+            onclick="setActiveTab('mentalHealth')"
+            data-tab="mentalHealth"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border"
+          >
+            <span>🧠</span>
+            <span>3. Living &amp; Mental Health</span>
+            <span class="text-xs opacity-75">(32)</span>
+          </button>
+        </nav>
+
+        <!-- Search + Sort + Reset Controls -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <!-- Keyword Search -->
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search water, solar, labs, dorms..."
+              oninput="handleSearch(this.value)"
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-stone-100 border border-stone-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              title="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold p-1"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label for="sortSelect" class="sr-only">Sort options</label>
+            <select
+              id="sortSelect"
+              onchange="handleSort(this.value)"
+              class="px-3 py-2 rounded-xl bg-stone-100 border border-stone-200 text-xs sm:text-sm font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-orange-500 cursor-pointer"
+            >
+              <option value="default">Sort: Default Order</option>
+              <option value="costAsc">Cost: Low to High</option>
+              <option value="costDesc">Cost: High to Low</option>
+              <option value="happinessDesc">Happiness: High to Low</option>
+            </select>
+          </div>
+
+          <!-- Reset Button -->
+          <button
+            id="resetFiltersBtn"
+            onclick="resetFilters()"
+            class="hidden px-3 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs sm:text-sm font-semibold transition shrink-0"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Dynamic Sub-Category Filter Pills -->
+      <div id="subCategoryBar" class="pt-2 border-t border-stone-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Sub-Category:</span>
+        <div id="subCategoryPills" class="flex items-center gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN READING CANVAS -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Section Context Banner -->
+    <div id="sectionBanner" class="mb-6 p-4 sm:p-5 rounded-2xl bg-white border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span id="bannerTag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800">
+            Complete Reference
+          </span>
+          <h2 id="bannerTitle" class="font-display text-lg sm:text-xl font-bold text-slate-900">
+            All Colony Planning Categories
+          </h2>
+        </div>
+        <p id="bannerDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+          Explore all 60 options across Landing Locations, Engineering &amp; Systems, and Crew Living &amp; Mental Health. Use the tabs, sub-category filters, or search bar to quickly compare choices.
+        </p>
+      </div>
+      <div class="text-xs font-semibold text-slate-500 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200 shrink-0 self-start sm:self-center">
+        Showing <span id="visibleCount" class="text-slate-900 font-bold">60</span> items
+      </div>
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-white border border-stone-200">
+      <div class="text-4xl mb-3">🛸</div>
+      <h3 class="font-display text-lg font-bold text-slate-900 mb-1">No matching reference items found</h3>
+      <p class="text-sm text-slate-500 mb-4 max-w-md mx-auto">
+        No options matched your current search or filter combination. Try searching a broader keyword like "water", "solar", "lab", or "dorm".
+      </p>
+      <button
+        onclick="resetFilters()"
+        class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition shadow-xs"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Grouped Reference Cards Container -->
+    <div id="cardsContainer" class="space-y-10"></div>
+  </main>
+
+  <!-- CLEAN ACADEMIC FOOTER -->
+  <footer class="border-t border-stone-200 bg-white py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-800">Mars Colony Planning: Research &amp; Reference Guide</strong> • Classroom Reference Edition
+      </div>
+      <div>
+        Record your final team decisions and budget calculations on your mission planning worksheet.
+      </div>
+    </div>
+  </footer>
+
+  <!-- REFERENCE DATA & INTERACTIVE FILTERING SCRIPT -->
+  <script>
+    /**
+     * Complete, proofread dataset of all 60 Mars Colony reference items.
+     */
+    const REFERENCE_ITEMS = [
+      // =========================================================
+      // SECTION 1: LANDING LOCATIONS (5)
+      // =========================================================
+      {
+        id: 'loc-1',
+        order: 1,
+        section: 'locations',
+        category: 'Landing Locations',
+        icon: '🏜️',
+        name: 'Canyon of Valles Marineris',
+        cost: null,
+        powerDelta: null,
+        happiness: null,
+        overview: 'Build inside a massive, deep canyon located along the Martian equator.',
+        pros: [
+          'Warmer equatorial climate',
+          'Possible underground ice water',
+          'Canyon walls provide natural protection from elements'
+        ],
+        cons: [
+          'Difficult, steep terrain to navigate',
+          'Must drill deep to access water',
+          'High winds funneling through the canyon'
+        ]
+      },
+      {
+        id: 'loc-2',
+        order: 2,
+        section: 'locations',
+        category: 'Landing Locations',
+        icon: '🌋',
+        name: 'Underground Lava Tubes',
+        cost: null,
+        powerDelta: null,
+        happiness: null,
+        overview: 'Build underground inside hollow tunnels formed by ancient Martian lava flows.',
+        pros: [
+          'Thick rock roof blocks harmful radiation and meteors',
+          'Natural insulation protects against freezing Martian nights'
+        ],
+        cons: [
+          'No sunlight inside for solar panels',
+          'Hard to dig and expand rooms into solid rock'
+        ]
+      },
+      {
+        id: 'loc-3',
+        order: 3,
+        section: 'locations',
+        category: 'Landing Locations',
+        icon: '☄️',
+        name: 'Arcadia Planitia Crater',
+        cost: null,
+        powerDelta: null,
+        happiness: null,
+        overview: "Build inside an impact crater located in Mars's northern latitudes.",
+        pros: [
+          'Access to underground ice',
+          'Crater walls provide natural shelter and protection'
+        ],
+        cons: [
+          'Difficult terrain',
+          'Must drill to access water',
+          'Limited sunlight in northern latitudes for solar panels'
+        ]
+      },
+      {
+        id: 'loc-4',
+        order: 4,
+        section: 'locations',
+        category: 'Landing Locations',
+        icon: '🧊',
+        name: 'Glaciers at Hellas Basin',
+        cost: null,
+        powerDelta: null,
+        happiness: null,
+        overview: 'Build inside a massive impact basin near glaciers in the mid-latitudes.',
+        pros: [
+          'Reliable access to shallow water ice',
+          "Opportunity to study Mars's climate history",
+          'Basin terrain provides protection'
+        ],
+        cons: [
+          'Dangers and hazards of crossing glaciers to collect water'
+        ]
+      },
+      {
+        id: 'loc-5',
+        order: 5,
+        section: 'locations',
+        category: 'Landing Locations',
+        icon: '🧭',
+        name: 'North Polar Ice Caps',
+        cost: null,
+        powerDelta: null,
+        happiness: null,
+        overview: "Establish a colony near Mars's northern polar ice caps.",
+        pros: [
+          'Reliable access to ice water',
+          'Direct-to-Earth communication line of sight',
+          "Study Mars's volcanic history",
+          'Potential to find evidence of past life'
+        ],
+        cons: [
+          '6 months of continuous darkness and extreme cold',
+          'Severe dust storms during the summer'
+        ]
+      },
+
+      // =========================================================
+      // SECTION 2: ENGINEERING & SYSTEMS (23)
+      // =========================================================
+      // --- Power Sources ---
+      {
+        id: 'eng-1',
+        order: 6,
+        section: 'engineering',
+        category: 'Power Sources',
+        icon: '☀️',
+        name: 'Solar Panels (with Battery Storage)',
+        cost: 7,
+        powerDelta: +40,
+        happiness: null,
+        overview: 'Convert sunlight into electricity; battery storage is required for nighttime use.',
+        pros: [
+          'Environmentally friendly',
+          'Relatively easy to repair and maintain',
+          'Works best near the equator'
+        ],
+        cons: [
+          'Only generates power with sunlight',
+          'Dust storms can cover and damage panels',
+          'Loses efficiency over time'
+        ]
+      },
+      {
+        id: 'eng-2',
+        order: 7,
+        section: 'engineering',
+        category: 'Power Sources',
+        icon: '🌬️',
+        name: 'Wind Energy (with Battery Storage)',
+        cost: 7,
+        powerDelta: +40,
+        happiness: null,
+        overview: 'Use Martian winds to generate electricity with wind turbines; battery storage required.',
+        pros: [
+          'Renewable energy source',
+          'Environmentally friendly'
+        ],
+        cons: [
+          'Mars has a very low-density atmosphere',
+          'Requires high winds or dust storms to generate usable power'
+        ]
+      },
+      {
+        id: 'eng-3',
+        order: 8,
+        section: 'engineering',
+        category: 'Power Sources',
+        icon: '⚛️',
+        name: 'Nuclear Reactor',
+        cost: 10,
+        powerDelta: +70,
+        happiness: null,
+        overview: 'Harness energy from splitting atoms (fission) to generate continuous electricity.',
+        pros: [
+          'Lightweight and high-capacity output',
+          'NASA-tested technology (Kilopower project)',
+          'Works 24/7 without needing sun or wind'
+        ],
+        cons: [
+          'Requires specialized engineering skills to repair',
+          'Risk of nuclear accident if damaged'
+        ]
+      },
+
+      // --- Primary Food ---
+      {
+        id: 'eng-4',
+        order: 9,
+        section: 'engineering',
+        category: 'Primary Food',
+        icon: '🌱',
+        name: 'Hydroponics Farming',
+        cost: 7,
+        powerDelta: -8,
+        happiness: null,
+        overview: 'Grow plants without soil by infusing nutrients directly into a water circulation system.',
+        pros: [
+          'Works above ground in a greenhouse or underground with LED lights',
+          'Caring for and seeing green plants boosts crew happiness'
+        ],
+        cons: [
+          'Requires continuous water and power',
+          'Crops are vulnerable to disease or system failure'
+        ]
+      },
+      {
+        id: 'eng-5',
+        order: 10,
+        section: 'engineering',
+        category: 'Primary Food',
+        icon: '🥩',
+        name: 'Lab-Grown Meat',
+        cost: 8,
+        powerDelta: -15,
+        happiness: null,
+        overview: 'Cultivate animal protein cells in a sterile laboratory environment.',
+        pros: [
+          'Provides delicious food variety and familiar proteins for the crew'
+        ],
+        cons: [
+          'Expensive',
+          'Requires heavy power consumption',
+          'High risk of biological contamination'
+        ]
+      },
+
+      // --- Backup Food ---
+      {
+        id: 'eng-6',
+        order: 11,
+        section: 'engineering',
+        category: 'Backup Food',
+        icon: '🦗',
+        name: 'Insect Farming',
+        cost: 2,
+        powerDelta: -2,
+        happiness: null,
+        overview: 'Raise high-protein insects as a reliable backup food source.',
+        pros: [
+          'Inexpensive',
+          'Simple, reliable technology'
+        ],
+        cons: [
+          'Limited to a single food type',
+          'Crew has to eat insects'
+        ]
+      },
+      {
+        id: 'eng-7',
+        order: 12,
+        section: 'engineering',
+        category: 'Backup Food',
+        icon: '🥫',
+        name: 'Dehydrated Food',
+        cost: 2,
+        powerDelta: -1,
+        happiness: null,
+        overview: 'Pre-packaged supply of dehydrated meats, vegetables, and meals from Earth.',
+        pros: [
+          'Shelf-stable for up to 10 years',
+          'Requires minimal power'
+        ],
+        cons: [
+          'Finite, limited supply that cannot be replenished locally'
+        ]
+      },
+      {
+        id: 'eng-8',
+        order: 13,
+        section: 'engineering',
+        category: 'Backup Food',
+        icon: '🌰',
+        name: 'Seed Vault',
+        cost: 2,
+        powerDelta: -2,
+        happiness: null,
+        overview: 'Store backup crop seeds in a climate-controlled frozen vault in case primary crops fail.',
+        pros: [
+          'Essential insurance policy for hydroponics farming'
+        ],
+        cons: [
+          'Only useful as a backup if you have a hydroponics farming system'
+        ]
+      },
+
+      // --- Oxygen ---
+      {
+        id: 'eng-9',
+        order: 14,
+        section: 'engineering',
+        category: 'Oxygen',
+        icon: '🍃',
+        name: 'Photosynthesis',
+        cost: 5,
+        powerDelta: -5,
+        happiness: null,
+        prerequisite: 'Must also have Hydroponics Farming',
+        overview: 'Capture breathable oxygen naturally produced by plants in your greenhouse. (Prerequisite: Must also have Hydroponics Farming.)',
+        pros: [
+          'Environmentally friendly, closed-loop life support'
+        ],
+        cons: [
+          'Only works if you are farming',
+          'Any damage to crops directly decreases oxygen supply'
+        ]
+      },
+      {
+        id: 'eng-10',
+        order: 15,
+        section: 'engineering',
+        category: 'Oxygen',
+        icon: '💨',
+        name: 'Extract from Atmosphere (MOXIE)',
+        cost: 6,
+        powerDelta: -3,
+        happiness: null,
+        overview: "NASA's MOXIE technology converts carbon dioxide (CO₂) from the Martian air into breathable oxygen.",
+        pros: [
+          "Mars's atmosphere is ~95% CO₂, providing an abundant fuel source"
+        ],
+        cons: [
+          'Newer technology with minimal large-scale testing',
+          'Requires heavy equipment'
+        ]
+      },
+
+      // --- Water ---
+      {
+        id: 'eng-11',
+        order: 16,
+        section: 'engineering',
+        category: 'Water',
+        icon: '⛏️',
+        name: 'Drill for Water',
+        cost: 4,
+        powerDelta: -7,
+        happiness: null,
+        overview: 'Drill beneath the Martian surface to pump and collect trapped underground ice/water.',
+        pros: [
+          'Accesses large reservoirs of underground water deep below the surface'
+        ],
+        cons: [
+          'Requires heavy drilling machinery',
+          'May require new technology for deeper drilling'
+        ]
+      },
+      {
+        id: 'eng-12',
+        order: 17,
+        section: 'engineering',
+        category: 'Water',
+        icon: '⛺',
+        name: 'Vaporize: Solar Tents',
+        cost: 6,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Use focused sunlight to heat Martian soil (regolith) inside tents and vaporize trapped moisture for collection.',
+        pros: [
+          'No need to excavate or move heavy regolith',
+          'No heavy drilling equipment',
+          'Rover transports device to collect water'
+        ],
+        cons: [
+          'Dust storms or darkness block sunlight',
+          'Cannot reach deep underground water'
+        ]
+      },
+      {
+        id: 'eng-13',
+        order: 18,
+        section: 'engineering',
+        category: 'Water',
+        icon: '📡',
+        name: 'Vaporize: Microwave',
+        cost: 5,
+        powerDelta: -6,
+        happiness: null,
+        overview: 'Use a rover-mounted microwave device to heat regolith and vaporize surface water for collection.',
+        pros: [
+          'No need to move regolith or bring heavy equipment',
+          'Works without sunlight',
+          'Rover transports device'
+        ],
+        cons: [
+          'Cannot access deep underground water reserves'
+        ]
+      },
+
+      // --- Communication ---
+      {
+        id: 'eng-14',
+        order: 19,
+        section: 'engineering',
+        category: 'Communication',
+        icon: '🛰️',
+        name: 'High-Gain Antenna',
+        cost: 5,
+        powerDelta: -3,
+        happiness: null,
+        overview: 'Directional dish antenna for high-bandwidth communication with Earth.',
+        pros: [
+          'Supports rich audio and video calls with family and NASA Mission Control'
+        ],
+        cons: [
+          'Must be placed at a high elevation',
+          'Requires a clear, direct line-of-sight path to Earth'
+        ]
+      },
+      {
+        id: 'eng-15',
+        order: 20,
+        section: 'engineering',
+        category: 'Communication',
+        icon: '📻',
+        name: 'Low-Gain Antenna',
+        cost: 3,
+        powerDelta: -2,
+        happiness: null,
+        overview: 'Omnidirectional antenna for basic, reliable communication with Earth.',
+        pros: [
+          'Reliable audio communication with family and NASA',
+          'Unaffected by clouds and dust storms',
+          'Does not need precise aiming'
+        ],
+        cons: [
+          'Lower bandwidth (audio/data only, no live video)'
+        ]
+      },
+
+      // --- Science Labs ---
+      {
+        id: 'eng-16',
+        order: 21,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🪨',
+        name: 'Geosciences Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Study the rocks, minerals, and geological landforms of Mars.',
+        researchIdeas: [
+          'What minerals are in Martian regolith?',
+          'How were local craters formed?',
+          'Where is subsurface water located?'
+        ]
+      },
+      {
+        id: 'eng-17',
+        order: 22,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🔭',
+        name: 'Space Science Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Study Mars from a planetary and astronomical perspective—including solar radiation, magnetic fields, moons (Phobos & Deimos), and deep space.',
+        researchIdeas: [
+          'How much cosmic and solar radiation reaches the surface?',
+          "How do Mars's moons affect the planet?",
+          'What can we observe about the solar system from Mars?'
+        ]
+      },
+      {
+        id: 'eng-18',
+        order: 23,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🐝',
+        name: 'Animal Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Study how Martian gravity and habitat conditions affect small animals such as fish, ants, bees, or rabbits.',
+        researchIdeas: [
+          'Do fish swim the same in 38% gravity?',
+          'Can bees still pollinate and make honey?',
+          'Do ants build different tunnels in ant farms?'
+        ]
+      },
+      {
+        id: 'eng-19',
+        order: 24,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🌾',
+        name: 'Food Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Experiment with agricultural techniques to grow healthier, higher-yield crops on Mars.',
+        researchIdeas: [
+          'How does lowered gravity affect plant root and stem growth?',
+          'Can treated Martian regolith nutrients be used to grow plants?'
+        ]
+      },
+      {
+        id: 'eng-20',
+        order: 25,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🧠',
+        name: 'Mental Health Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Study the psychological well-being, teamwork, and morale of colonists living in isolation.',
+        researchIdeas: [
+          'How does living on Mars affect long-term happiness?',
+          'What strategies help colonists resolve conflicts effectively?'
+        ]
+      },
+      {
+        id: 'eng-21',
+        order: 26,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🩺',
+        name: 'Human Body Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Monitor physiological changes in the human body during long-term stays in Martian gravity.',
+        researchIdeas: [
+          'Does blood pressure increase?',
+          'How much muscle strength or bone density change in lower gravity?',
+          'Does eyesight change?'
+        ]
+      },
+      {
+        id: 'eng-22',
+        order: 27,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🌪️',
+        name: 'Atmospheric Science Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Study Martian weather patterns, wind speeds, dust storms, and seasonal climate shifts.',
+        researchIdeas: [
+          'How strong are the winds during global dust storms?',
+          'What is the full range of temperatures throughout a Martian year?'
+        ]
+      },
+      {
+        id: 'eng-23',
+        order: 28,
+        section: 'engineering',
+        category: 'Science Labs',
+        icon: '🔬',
+        name: 'Your Choice Lab',
+        cost: 3,
+        powerDelta: -4,
+        happiness: null,
+        overview: 'Design your own specialized Martian research laboratory. Must be approved by NASA!',
+        researchIdeas: [
+          'Student-designed research proposal!'
+        ]
+      },
+
+      // =========================================================
+      // SECTION 3: LIVING & MENTAL HEALTH (32)
+      // =========================================================
+      // --- Kitchen ---
+      {
+        id: 'mh-1',
+        order: 29,
+        section: 'mentalHealth',
+        category: 'Kitchen',
+        icon: '🍳',
+        name: 'Personal Kitchens',
+        cost: 6,
+        powerDelta: null,
+        happiness: +5,
+        overview: '4 personal kitchens, each shared between 3 colonists for more privacy and independence.'
+      },
+      {
+        id: 'mh-2',
+        order: 30,
+        section: 'mentalHealth',
+        category: 'Kitchen',
+        icon: '🥘',
+        name: 'Shared Kitchen',
+        cost: 4,
+        powerDelta: null,
+        happiness: +4,
+        overview: 'One large communal kitchen space where all 12 colonists prepare meals.'
+      },
+
+      // --- Dining ---
+      {
+        id: 'mh-3',
+        order: 31,
+        section: 'mentalHealth',
+        category: 'Dining',
+        icon: '🍽️',
+        name: 'Cafeteria',
+        cost: 3,
+        powerDelta: null,
+        happiness: +3,
+        overview: 'One large dining hall for group socializing and eating together.'
+      },
+      {
+        id: 'mh-4',
+        order: 32,
+        section: 'mentalHealth',
+        category: 'Dining',
+        icon: '☕',
+        name: 'Small Dining Rooms',
+        cost: 6,
+        powerDelta: null,
+        happiness: +4,
+        overview: '4 small, cozy dining areas that hold up to 4 people each.'
+      },
+
+      // --- Bathroom ---
+      {
+        id: 'mh-5',
+        order: 33,
+        section: 'mentalHealth',
+        category: 'Bathroom',
+        icon: '🚻',
+        name: 'Shared Bathroom',
+        cost: 3,
+        powerDelta: null,
+        happiness: +3,
+        overview: 'All colonists share one large restroom equipped with 6 toilet stalls and sinks.'
+      },
+      {
+        id: 'mh-6',
+        order: 34,
+        section: 'mentalHealth',
+        category: 'Bathroom',
+        icon: '🚽',
+        name: 'Private Bathrooms',
+        cost: 7,
+        powerDelta: null,
+        happiness: +4,
+        overview: '4 private bathrooms (each with a toilet and sink), shared between 3 colonists each.'
+      },
+
+      // --- Shower ---
+      {
+        id: 'mh-7',
+        order: 35,
+        section: 'mentalHealth',
+        category: 'Shower',
+        icon: '🚿',
+        name: 'Private Showers',
+        cost: 7,
+        powerDelta: null,
+        happiness: +4,
+        overview: 'Enjoy the comfort of 4 private shower rooms, each shared between 3 colonists.'
+      },
+      {
+        id: 'mh-8',
+        order: 36,
+        section: 'mentalHealth',
+        category: 'Shower',
+        icon: '💧',
+        name: 'Community Shower',
+        cost: 3,
+        powerDelta: null,
+        happiness: +3,
+        overview: 'Save water and power by having all colonists share one large shower room with 6 individual stalls.'
+      },
+      {
+        id: 'mh-9',
+        order: 37,
+        section: 'mentalHealth',
+        category: 'Shower',
+        icon: '🧻',
+        name: 'Wipes',
+        cost: 1,
+        powerDelta: null,
+        happiness: 0,
+        overview: 'Save maximum water and power by using reusable cleansing water wipes instead of showers.'
+      },
+
+      // --- Exercise ---
+      {
+        id: 'mh-10',
+        order: 38,
+        section: 'mentalHealth',
+        category: 'Exercise',
+        icon: '🏋️',
+        name: 'Gym',
+        cost: 4,
+        powerDelta: null,
+        happiness: +4,
+        overview: 'Treadmills and resistance bands build muscle and cardiovascular health in low gravity.'
+      },
+      {
+        id: 'mh-11',
+        order: 39,
+        section: 'mentalHealth',
+        category: 'Exercise',
+        icon: '🏀',
+        name: 'Multi-Sport Court',
+        cost: 5,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'A versatile multipurpose court for team and individual sports (pickleball, basketball, volleyball, tennis, soccer, etc.).'
+      },
+      {
+        id: 'mh-12',
+        order: 40,
+        section: 'mentalHealth',
+        category: 'Exercise',
+        icon: '🥽',
+        name: 'Virtual Reality',
+        cost: 2,
+        powerDelta: null,
+        happiness: +3,
+        overview: 'Play virtually any sport or explore outdoor environments inside an immersive VR simulation.'
+      },
+      {
+        id: 'mh-13',
+        order: 41,
+        section: 'mentalHealth',
+        category: 'Exercise',
+        icon: '🤸',
+        name: 'Your Choice (Exercise)',
+        cost: 3,
+        powerDelta: null,
+        happiness: +4,
+        overview: 'Create your own unique exercise facility! Must be approved by NASA.'
+      },
+
+      // --- Sleeping ---
+      {
+        id: 'mh-14',
+        order: 42,
+        section: 'mentalHealth',
+        category: 'Sleeping',
+        icon: '🛏️',
+        name: 'Private Bedrooms',
+        cost: 7,
+        powerDelta: null,
+        happiness: +6,
+        overview: 'The ultimate luxury: 12 small, private bedrooms giving every colonist an individualized personal space.'
+      },
+      {
+        id: 'mh-15',
+        order: 43,
+        section: 'mentalHealth',
+        category: 'Sleeping',
+        icon: '🚪',
+        name: 'Double Dorms',
+        cost: 5,
+        powerDelta: null,
+        happiness: +4,
+        overview: '6 dorm rooms, each containing beds/pods for 2 colonists.'
+      },
+      {
+        id: 'mh-16',
+        order: 44,
+        section: 'mentalHealth',
+        category: 'Sleeping',
+        icon: '🛌',
+        name: 'Quad Dorms',
+        cost: 4,
+        powerDelta: null,
+        happiness: +3,
+        overview: '3 dorm rooms, each containing beds/pods for 4 colonists.'
+      },
+      {
+        id: 'mh-17',
+        order: 45,
+        section: 'mentalHealth',
+        category: 'Sleeping',
+        icon: '🏠',
+        name: 'Medium Sleeping Rooms',
+        cost: 2,
+        powerDelta: null,
+        happiness: +2,
+        overview: '2 shared rooms, each containing bunk beds/pods for 6 colonists.'
+      },
+      {
+        id: 'mh-18',
+        order: 46,
+        section: 'mentalHealth',
+        category: 'Sleeping',
+        icon: '⛺',
+        name: 'Large Sleeping Room',
+        cost: 1,
+        powerDelta: null,
+        happiness: +1,
+        overview: 'One large bunk room containing beds/pods for all 12 colonists.'
+      },
+
+      // --- Entertainment ---
+      {
+        id: 'mh-19',
+        order: 47,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '🎸',
+        name: 'Music Room',
+        cost: 4,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'Sound-insulated room stocked with musical instruments of your choice.'
+      },
+      {
+        id: 'mh-20',
+        order: 48,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '🎬',
+        name: 'Media Room',
+        cost: 4,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'Lounge space to watch movies and play video games together.'
+      },
+      {
+        id: 'mh-21',
+        order: 49,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '📚',
+        name: 'Library',
+        cost: 4,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'Quiet reading lounge stocked with books and digital media to relax and expand knowledge.'
+      },
+      {
+        id: 'mh-22',
+        order: 50,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '🎨',
+        name: 'Art Studio',
+        cost: 4,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'Creative workshop stocked with supplies for painting, drawing, and crafts.'
+      },
+      {
+        id: 'mh-23',
+        order: 51,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '🐕',
+        name: 'Pet Room',
+        cost: 7,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'Bring furry animal companions to boost morale, reduce stress, and prevent boredom.'
+      },
+      {
+        id: 'mh-24',
+        order: 52,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '✨',
+        name: 'Your Choice Entertainment (1)',
+        cost: 4,
+        powerDelta: null,
+        happiness: +6,
+        overview: 'Create your own unique entertainment space! Must be approved by NASA.'
+      },
+      {
+        id: 'mh-25',
+        order: 53,
+        section: 'mentalHealth',
+        category: 'Entertainment',
+        icon: '🌟',
+        name: 'Your Choice Entertainment (2)',
+        cost: 4,
+        powerDelta: null,
+        happiness: +6,
+        overview: 'Create a second unique entertainment space! Must be approved by NASA.'
+      },
+
+      // --- Extras ---
+      {
+        id: 'mh-26',
+        order: 54,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🚀',
+        name: 'Rescue Pod',
+        cost: 3,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'A backup spacecraft kept on standby to evacuate colonists back to Earth in case of an emergency.'
+      },
+      {
+        id: 'mh-27',
+        order: 55,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🛡️',
+        name: 'Disaster Shelter',
+        cost: 3,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'A reinforced, sealed safe room stocked with emergency supplies in case of habitat failure or radiation storm.'
+      },
+      {
+        id: 'mh-28',
+        order: 56,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🏥',
+        name: 'Medical Center',
+        cost: 4,
+        powerDelta: null,
+        happiness: +5,
+        overview: 'Equipped to treat everyday ailments (colds, broken bones, dehydration) as well as serious illnesses.'
+      },
+      {
+        id: 'mh-29',
+        order: 57,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🖨️',
+        name: '3D Printers',
+        cost: 2,
+        powerDelta: null,
+        happiness: +3,
+        overview: 'Manufacture replacement tools, spare parts, and building materials on demand.'
+      },
+      {
+        id: 'mh-30',
+        order: 58,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🤖',
+        name: 'Valkyrie Robot',
+        cost: 2,
+        powerDelta: null,
+        happiness: +2,
+        overview: "NASA's Valkyrie humanoid robot assists colonists with farming, repairs, and hazardous exterior tasks."
+      },
+      {
+        id: 'mh-31',
+        order: 59,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🧩',
+        name: 'Your Choice Extra (1)',
+        cost: 3,
+        powerDelta: null,
+        happiness: +4,
+        overview: 'Create your own unique extra facility or resource! Must be approved by NASA.'
+      },
+      {
+        id: 'mh-32',
+        order: 60,
+        section: 'mentalHealth',
+        category: 'Extras',
+        icon: '🎯',
+        name: 'Your Choice Extra (2)',
+        cost: 3,
+        powerDelta: null,
+        happiness: +4,
+        overview: 'Create a second unique extra facility or resource! Must be approved by NASA.'
+      }
+    ];
+
+    // Section configuration & sub-category lists
+    const SECTION_CONFIG = {
+      all: {
+        tag: 'Complete Reference',
+        title: 'All Colony Planning Categories',
+        desc: 'Explore all 60 options across Landing Locations, Engineering & Systems, and Crew Living & Mental Health. Use the tabs, sub-category filters, or search bar to quickly compare choices.',
+        categories: [
+          'Landing Locations',
+          'Power Sources',
+          'Primary Food',
+          'Backup Food',
+          'Oxygen',
+          'Water',
+          'Communication',
+          'Science Labs',
+          'Kitchen',
+          'Dining',
+          'Bathroom',
+          'Shower',
+          'Exercise',
+          'Sleeping',
+          'Entertainment',
+          'Extras'
+        ]
+      },
+      locations: {
+        tag: 'Section 1 • Colony Site',
+        title: 'Landing Locations',
+        desc: 'Compare terrain, climate, sunlight availability, radiation shielding, and water access across five Martian regions before choosing where to land.',
+        categories: ['Landing Locations']
+      },
+      engineering: {
+        tag: 'Section 2 • Infrastructure & Life Support',
+        title: 'Engineering & Systems',
+        desc: 'Review power generation, food production, oxygen generation, water extraction, Earth communications, and science research labs.',
+        categories: [
+          'Power Sources',
+          'Primary Food',
+          'Backup Food',
+          'Oxygen',
+          'Water',
+          'Communication',
+          'Science Labs'
+        ]
+      },
+      mentalHealth: {
+        tag: 'Section 3 • 12 Colonists Total',
+        title: 'Living & Mental Health',
+        desc: 'Compare living quarters, kitchens, dining spaces, hygiene facilities, exercise equipment, entertainment rooms, and safety extras that support crew morale.',
+        categories: [
+          'Kitchen',
+          'Dining',
+          'Bathroom',
+          'Shower',
+          'Exercise',
+          'Sleeping',
+          'Entertainment',
+          'Extras'
+        ]
+      }
+    };
+
+    // Filter & Sort State
+    let activeTab = 'all';
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let sortMode = 'default';
+
+    // Initialize Guide
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderSubCategoryBar();
+      renderSectionBanner();
+      renderCards();
+    });
+
+    // Set Primary Tab
+    function setActiveTab(tab) {
+      activeTab = tab;
+      activeCategory = 'ALL';
+      renderTabs();
+      renderSubCategoryBar();
+      renderSectionBanner();
+      renderCards();
+      updateResetButtonVisibility();
+    }
+
+    // Set Sub-Category Pill
+    function setActiveCategory(category) {
+      activeCategory = category;
+      renderSubCategoryBar();
+      renderCards();
+      updateResetButtonVisibility();
+    }
+
+    // Handle Search Input
+    function handleSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCards();
+      updateResetButtonVisibility();
+    }
+
+    // Clear Search Input
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    // Handle Sort Dropdown
+    function handleSort(mode) {
+      sortMode = mode;
+      renderCards();
+      updateResetButtonVisibility();
+    }
+
+    // Reset all filters, search, and sort
+    function resetFilters() {
+      activeCategory = 'ALL';
+      sortMode = 'default';
+      document.getElementById('sortSelect').value = 'default';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+
+      renderSubCategoryBar();
+      renderCards();
+      updateResetButtonVisibility();
+    }
+
+    // Show or hide the "Reset Filters" button
+    function updateResetButtonVisibility() {
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const hasActiveFilters = activeCategory !== 'ALL' || searchQuery !== '' || sortMode !== 'default';
+      if (hasActiveFilters) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    // Render Primary Tab Styles
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        if (tab === activeTab) {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border bg-slate-900 text-white border-slate-900 shadow-xs';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border bg-stone-100 text-slate-700 border-stone-200 hover:bg-stone-200/70 hover:text-slate-950';
+        }
+      });
+    }
+
+    // Render Sub-Category Filter Pills
+    function renderSubCategoryBar() {
+      const bar = document.getElementById('subCategoryBar');
+      const container = document.getElementById('subCategoryPills');
+      const categories = SECTION_CONFIG[activeTab].categories;
+
+      // Hide sub-category bar on Landing Locations (only 1 category)
+      if (categories.length <= 1) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+
+      let html = `
+        <button
+          onclick="setActiveCategory('ALL')"
+          class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            activeCategory === 'ALL'
+              ? 'bg-orange-600 text-white shadow-2xs'
+              : 'bg-stone-100 text-slate-600 hover:bg-stone-200 hover:text-slate-900'
+          }"
+        >
+          All (${categories.length})
+        </button>
+      `;
+
+      categories.forEach(cat => {
+        const isSelected = activeCategory === cat;
+        html += `
+          <button
+            onclick="setActiveCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+              isSelected
+                ? 'bg-orange-600 text-white shadow-2xs'
+                : 'bg-stone-100 text-slate-600 hover:bg-stone-200 hover:text-slate-900'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Render Section Context Banner
+    function renderSectionBanner() {
+      const config = SECTION_CONFIG[activeTab];
+      document.getElementById('bannerTag').textContent = config.tag;
+      document.getElementById('bannerTitle').textContent = config.title;
+      document.getElementById('bannerDesc').textContent = config.desc;
+    }
+
+    // Filter and sort items
+    function getFilteredItems() {
+      let filtered = REFERENCE_ITEMS.filter(item => {
+        if (activeTab !== 'all' && item.section !== activeTab) {
+          return false;
+        }
+        if (activeCategory !== 'ALL' && item.category !== activeCategory) {
+          return false;
+        }
+        if (searchQuery) {
+          const searchableText = [
+            item.name,
+            item.category,
+            item.overview,
+            ...(item.pros || []),
+            ...(item.cons || []),
+            ...(item.researchIdeas || []),
+            item.prerequisite || ''
+          ].join(' ').toLowerCase();
+
+          if (!searchableText.includes(searchQuery)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      // Apply sorting if selected
+      if (sortMode === 'costAsc') {
+        filtered = [...filtered].sort((a, b) => {
+          const costA = a.cost === null ? 999 : a.cost;
+          const costB = b.cost === null ? 999 : b.cost;
+          return costA - costB || a.order - b.order;
+        });
+      } else if (sortMode === 'costDesc') {
+        filtered = [...filtered].sort((a, b) => {
+          const costA = a.cost === null ? -1 : a.cost;
+          const costB = b.cost === null ? -1 : b.cost;
+          return costB - costA || a.order - b.order;
+        });
+      } else if (sortMode === 'happinessDesc') {
+        filtered = [...filtered].sort((a, b) => {
+          const hapA = a.happiness === null ? -1 : a.happiness;
+          const hapB = b.happiness === null ? -1 : b.happiness;
+          return hapB - hapA || a.order - b.order;
+        });
+      }
+
+      return filtered;
+    }
+
+    // Render Reference Cards
+    function renderCards() {
+      const container = document.getElementById('cardsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const items = getFilteredItems();
+
+      document.getElementById('visibleCount').textContent = items.length;
+
+      if (items.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      // Group by Category for clean academic organization
+      const grouped = new Map();
+      items.forEach(item => {
+        if (!grouped.has(item.category)) {
+          grouped.set(item.category, []);
+        }
+        grouped.get(item.category).push(item);
+      });
+
+      let html = '';
+
+      grouped.forEach((groupItems, categoryName) => {
+        const sectionLabel =
+          groupItems[0].section === 'locations'
+            ? 'Section 1 • Landing Site'
+            : groupItems[0].section === 'engineering'
+            ? 'Section 2 • Engineering & Systems'
+            : 'Section 3 • Living & Mental Health';
+
+        html += `
+          <section class="scroll-mt-40">
+            <!-- Category Heading -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-stone-200 pb-2.5 mb-4">
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  ${categoryName}
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-200/80 text-slate-700">
+                  ${groupItems.length} ${groupItems.length === 1 ? 'option' : 'options'}
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-slate-400">${sectionLabel}</span>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${groupItems.map(item => createCardHTML(item)).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Build Single Reference Card HTML
+    function createCardHTML(item) {
+      // Stat Badges
+      let badges = '';
+
+      if (item.cost !== null) {
+        badges += `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            <span>💰</span>
+            <span>Cost: ${item.cost}</span>
+          </span>
+        `;
+      }
+
+      if (item.powerDelta !== null) {
+        if (item.powerDelta > 0) {
+          badges += `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span>⚡</span>
+              <span>Provides +${item.powerDelta} Power</span>
+            </span>
+          `;
+        } else {
+          badges += `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200">
+              <span>🔌</span>
+              <span>Uses ${Math.abs(item.powerDelta)} Power</span>
+            </span>
+          `;
+        }
+      }
+
+      if (item.happiness !== null) {
+        const prefix = item.happiness > 0 ? '+' : '+';
+        badges += `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
+            <span>😊</span>
+            <span>${prefix}${item.happiness} Happiness</span>
+          </span>
+        `;
+      }
+
+      if (item.section === 'locations') {
+        badges += `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-50 text-orange-800 border border-orange-200">
+            <span>📍</span>
+            <span>Colony Location</span>
+          </span>
+        `;
+      }
+
+      // Prerequisite Callout (e.g., Photosynthesis)
+      const prereqHTML = item.prerequisite
+        ? `
+          <div class="mb-3 px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold flex items-center gap-1.5">
+            <span>🔗</span>
+            <span>Prerequisite: ${item.prerequisite}</span>
+          </div>
+        `
+        : '';
+
+      // Pros & Cons Section
+      let prosConsHTML = '';
+      if ((item.pros && item.pros.length > 0) || (item.cons && item.cons.length > 0)) {
+        prosConsHTML = `
+          <div class="mt-3.5 pt-3.5 border-t border-stone-100 space-y-3 text-xs sm:text-[13px]">
+            ${
+              item.pros && item.pros.length > 0
+                ? `
+                  <div>
+                    <div class="font-bold uppercase tracking-wider text-emerald-700 text-[10px] mb-1.5 flex items-center gap-1">
+                      <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 text-[10px]">✓</span>
+                      <span>Pros / Advantages</span>
+                    </div>
+                    <ul class="space-y-1 text-slate-700">
+                      ${item.pros.map(pro => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold mt-0.5">•</span><span>${pro}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                `
+                : ''
+            }
+            ${
+              item.cons && item.cons.length > 0
+                ? `
+                  <div>
+                    <div class="font-bold uppercase tracking-wider text-amber-700 text-[10px] mb-1.5 flex items-center gap-1">
+                      <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-amber-100 text-amber-700 text-[10px]">!</span>
+                      <span>Cons / Challenges</span>
+                    </div>
+                    <ul class="space-y-1 text-slate-700">
+                      ${item.cons.map(con => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold mt-0.5">•</span><span>${con}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                `
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      // Science Lab Research Ideas Section
+      let researchHTML = '';
+      if (item.researchIdeas && item.researchIdeas.length > 0) {
+        researchHTML = `
+          <div class="mt-3.5 pt-3.5 border-t border-stone-100 text-xs sm:text-[13px]">
+            <div class="font-bold uppercase tracking-wider text-indigo-700 text-[10px] mb-1.5 flex items-center gap-1">
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 text-[10px]">?</span>
+              <span>Research Ideas</span>
+            </div>
+            <ul class="space-y-1 text-slate-700">
+              ${item.researchIdeas.map(idea => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold mt-0.5">•</span><span>${idea}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="reference-card flex flex-col justify-between rounded-2xl bg-white border border-stone-200 p-5 shadow-2xs">
+          <div>
+            <!-- Header: Icon + Title -->
+            <div class="flex items-start gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-xl shrink-0">
+                ${item.icon}
+              </span>
+              <div class="min-w-0">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  ${item.category}
+                </span>
+                <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                  ${item.name}
+                </h4>
+              </div>
+            </div>
+
+            <!-- Stat Badges -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-3">
+              ${badges}
+            </div>
+
+            ${prereqHTML}
+
+            <!-- Overview / Details -->
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${item.overview}
+            </p>
+
+            <!-- Pros / Cons / Research Ideas -->
+            ${prosConsHTML}
+            ${researchHTML}
+          </div>
+        </article>
+      `;
+    }
+  </script>
+</body>
+</html>
